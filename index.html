@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Career Development Assistant</h1>
+
+        <p class="subtitle">
+            Upload your resume and enter your target job role.
+        </p>
+
+        <div class="card">
+
+            <label for="resume">
+                Upload Resume
+            </label>
+
+            <input
+                type="file"
+                id="resume"
+                accept=".pdf,.doc,.docx"
+            >
+
+            <label for="jobRole">
+                Desired Job Role
+            </label>
+
+            <input
+                type="text"
+                id="jobRole"
+                placeholder="Example: Data Analyst"
+            >
+
+            <button onclick="analyzeResume()">
+                Analyze
+            </button>
+            <div id="result"></div>
+
+        </div>
+
+    </div>
+<script>
+
+function analyzeResume() {
+
+    // Get Job Role
+    const role = document.getElementById("jobRole").value;
+
+    // Get Uploaded File
+    const fileInput = document.getElementById("resume");
+
+    if(fileInput.files.length === 0){
+        alert("Please upload a resume.");
+        return;
+    }
+
+    const fileName = fileInput.files[0].name;
+
+    // Display Results
+    document.getElementById("result").innerHTML = `
+        <div class="result-box">
+            <h3>Analysis Started </h3>
+
+            <p><strong>Resume:</strong> ${fileName}</p>
+
+            <p><strong>Target Role:</strong> ${role}</p>
+
+            <p><strong>Resume Score:</strong> 78/100</p>
+
+            <p><strong>Matching Role:</strong> ${role}</p>
+
+            <p><strong>Missing Skills:</strong></p>
+
+            <ul>
+                <li>SQL</li>
+                <li>Power BI</li>
+                <li>Excel Advanced</li>
+            </ul>
+
+            <p><strong>Recommended Learning Path:</strong></p>
+
+            <ol>
+                <li>Learn SQL Basics</li>
+                <li>Learn Power BI</li>
+                <li>Create 2 Projects</li>
+                <li>Apply for Internships</li>
+            </ol>
+        </div>
+    `;
+}
+
+</script>
+</body>
+</html>
